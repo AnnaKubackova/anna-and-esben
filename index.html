@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>Anna &amp; Esben</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf6;
+    --ink: #2b2a1a;
+    --muted: #6b6a58;
+    --line: #dedcd0;
+    --forest: #1c2a22;
+    --moss: #4d6048;
+    --lavender: #b3a6dc;
+    --serif: "Gilda Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --script: "Nothing You Could Do", "Segoe Script", "Bradley Hand", cursive;
+    --fs-xl: clamp(2.6rem, 12vw, 5rem);    /* names, countdown numbers */
+    --fs-l: clamp(1.9rem, 8vw, 3rem);      /* date and time */
+    --fs-m: clamp(1.15rem, 4.5vw, 1.4rem); /* lines, headings, tagline */
+    --fs-s: .95rem;                        /* small labels, body text, buttons */
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--serif); line-height: 1.5;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 1.25rem; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--lavender); outline-offset: 3px; }
+
+  /* Hero: photo with the names set into its lower edge */
+  .hero { position: relative; height: 640px; height: min(84svh, 700px); min-height: 460px; overflow: hidden; background: var(--forest); }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; animation: settle 2.8s ease-out both; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(14,22,17,.5), rgba(14,22,17,0) 22%),
+      linear-gradient(to top, rgba(14,22,17,.82), rgba(14,22,17,.3) 34%, rgba(14,22,17,0) 62%);
+  }
+  .hero-text {
+    position: absolute; left: 0; right: 0; z-index: 2; padding: 0 1rem;
+    bottom: clamp(1.6rem, 7vw, 3.4rem);
+    text-align: center; color: #fff;
+    text-shadow: 0 2px 18px rgba(0,0,0,.35);
+    animation: rise 1.4s .9s ease-out both;
+  }
+  .hero h1 { margin: 0; font-weight: 400; text-transform: uppercase; font-size: var(--fs-xl); line-height: 1.05; letter-spacing: .01em; }
+  .tagline { font-family: var(--script); font-size: var(--fs-m); line-height: 1.5; margin: .7rem 0 0; }
+  .tagline span { display: inline-block; }
+  @keyframes settle { from { transform: scale(1.07); } to { transform: scale(1); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .hero img, .hero-text { animation: none; } }
+
+  /* Language switcher */
+  .langs { position: absolute; z-index: 3; top: calc(env(safe-area-inset-top, 0px) + .9rem); right: .9rem; display: flex; gap: .2rem; padding: .25rem; border-radius: 999px; background: rgba(14,22,17,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .langs button {
+    font: inherit; font-size: var(--fs-s); letter-spacing: .08em; color: #fff;
+    background: none; border: 0; border-radius: 999px; padding: .3rem .75rem; cursor: pointer; opacity: .8;
+  }
+  .langs button[aria-pressed="true"] { background: #fff; color: var(--forest); opacity: 1; }
+
+  /* Announcement: date and time are set larger, the rest stays quiet */
+  .announce { padding: 4.5rem 0 0; text-align: center; text-transform: uppercase; }
+  .announce span { display: block; text-wrap: balance; }
+  .a1 { font-size: var(--fs-s); letter-spacing: .08em; color: var(--muted); }
+  .a2 { font-size: var(--fs-l); line-height: 1.12; margin: 1rem 0 1.6rem; }
+  .a3, .a4 { font-size: var(--fs-m); line-height: 1.4; }
+  .a4 { margin-top: .6rem; }
+  .a5 { font-size: var(--fs-l); margin-top: 1.6rem; }
+
+  /* Countdown */
+  .countdown { background: var(--forest); color: #f1efe6; text-align: center; padding: 4rem 1.25rem 4.2rem; margin-top: 4.5rem; }
+  .countdown h2 { font-weight: 400; font-size: var(--fs-m); margin: 0 0 2rem; }
+  .units { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 520px; margin: 0 auto; gap: .5rem; }
+  .units b { display: block; font-weight: 400; font-size: var(--fs-xl); line-height: 1; font-variant-numeric: tabular-nums; }
+  .units small { display: block; margin-top: .6rem; font-family: var(--sans); font-size: var(--fs-s); letter-spacing: .06em; color: #fff; }
+
+  /* Further sections: copy a <section class="block"> to add more */
+  .block { padding: 3rem 0 1rem; text-align: center; }
+  .block + .block { padding-top: 3rem; }
+  .block h2 { font-weight: 400; text-transform: uppercase; letter-spacing: .08em; font-size: var(--fs-m); margin: 0 0 1.1rem; }
+  .block p { margin: 0 auto; max-width: 30rem; color: var(--muted); font-family: var(--sans); font-size: var(--fs-s); line-height: 1.65; }
+  [hidden] { display: none !important; }
+  .end { height: 4rem; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="hu">HU</button>
+    <button type="button" data-lang="da">DA</button>
+  </div>
+  <img src="photo.JPG" alt="Anna &amp; Esben" width="991" height="663">
+  <div class="hero-text">
+    <h1>Anna &amp; Esben</h1>
+    <p class="tagline"><span data-i18n="t1"></span> <span data-i18n="t2"></span></p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="announce">
+      <span class="a1" data-i18n="l1"></span>
+      <span class="a2" data-i18n="l2"></span>
+      <span class="a3" data-i18n="l3"></span>
+      <span class="a4" data-i18n="l4"></span>
+      <span class="a5" data-i18n="l5"></span>
+    </div>
+  </div>
+
+  <section class="countdown" id="countdown" aria-live="off">
+    <h2 data-i18n="cdTitle"></h2>
+    <div class="units">
+      <div><b id="cdDays">0</b><small data-i18n="days"></small></div>
+      <div><b id="cdHours">0</b><small data-i18n="hours"></small></div>
+      <div><b id="cdMins">0</b><small data-i18n="mins"></small></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="block" id="info">
+      <h2 data-i18n="infoTitle"></h2>
+      <p data-i18n="infoText"></p>
+    </section>
+
+    <!--
+      TO ADD A NEW SECTION LATER (e.g. accommodation, travel, gifts):
+      1. Copy a <section class="block"> above and give it a new id.
+      2. Give each text element a data-i18n="yourKey".
+      3. Add yourKey with a text in all three languages (hu, en, da) in TEXT below.
+    -->
+  </div>
+  <div class="end"></div>
+</main>
+
+<script>
+  // ===== EDIT THESE =====
+  var WEDDING = "2027-05-08T17:00:00+02:00";      // ceremony start (Slovakia, summer time)
+  // ======================
+
+  var TEXT = {
+    hu: {
+      l1: "Örömmel értesítjük, hogy", l2: "2027. május 8-án", l3: "örök hűséget fogadunk egymásnak",
+      l4: "a Kisudvarnoki faluházán,", l5: "délután 5 órakor.",
+      t1: "Egymásra találtunk", t2: "és most együtt folytatjuk.",
+      cdTitle: "Ennyi van hátra az esküvőig", days: "nap", hours: "óra", mins: "perc",
+      infoTitle: "További információk", infoText: "A program, az útvonal és a szállás részletei hamarosan itt lesznek."
+    },
+    en: {
+      l1: "We are delighted to announce that", l2: "on May 8, 2027,", l3: "we will say “I do”",
+      l4: "at the village hall in Kisudvarnok", l5: "at 5:00 PM.",
+      t1: "We found each other,", t2: "and now we continue our journey together.",
+      cdTitle: "Time until we say “I do”", days: "days", hours: "hours", mins: "minutes",
+      infoTitle: "More information", infoText: "The schedule, directions and accommodation details will appear here soon."
+    },
+    da: {
+      l1: "Det glæder os at kunne fortælle, at", l2: "den 8. maj 2027", l3: "siger vi ja til hinanden",
+      l4: "i forsamlingshuset i Kisudvarnok", l5: "kl. 17.00.",
+      t1: "Vi har fundet hinanden,", t2: "og nu fortsætter vi rejsen sammen.",
+      cdTitle: "Tid til vi siger ja", days: "dage", hours: "timer", mins: "minutter",
+      infoTitle: "Mere information", infoText: "Program, vejvisning og overnatning bliver tilføjet her snart."
+    }
+  };
+
+  function pickLang() {
+    var saved = null;
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
+    if (saved && TEXT[saved]) return saved;
+    var nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+    return TEXT[nav] ? nav : "en";
+  }
+
+  function setLang(lang) {
+    var t = TEXT[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      if (t[el.dataset.i18n] !== undefined) el.textContent = t[el.dataset.i18n];
+    });
+    document.querySelectorAll(".langs button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+    });
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+
+  function tick() {
+    var diff = new Date(WEDDING).getTime() - Date.now();
+    var box = document.getElementById("countdown");
+    if (isNaN(diff) || diff <= 0) { box.hidden = true; return; }
+    var mins = Math.floor(diff / 60000);
+    document.getElementById("cdDays").textContent = Math.floor(mins / 1440);
+    document.getElementById("cdHours").textContent = Math.floor((mins % 1440) / 60);
+    document.getElementById("cdMins").textContent = mins % 60;
+  }
+
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.dataset.lang); });
+  });
+  setLang(pickLang());
+  tick();
+  setInterval(tick, 30000);
+</script>
+</body>
+</html>
