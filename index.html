@@ -67,6 +67,20 @@
   }
   .langs button[aria-pressed="true"] { background: #fff; color: var(--forest); opacity: 1; }
 
+  /* Menu: sits on the photo, top left. Hamburger on phones, a row of links on desktop */
+  .menu { position: absolute; z-index: 4; top: calc(env(safe-area-inset-top, 0px) + .9rem); left: .9rem; }
+  .menu-btn { display: flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; padding: 0; border: 0; border-radius: 999px; color: #fff; cursor: pointer; background: rgba(14,22,17,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .menu-btn svg { width: 1.3rem; height: 1.3rem; }
+  .menu ul { display: none; list-style: none; margin: 0; padding: .4rem; position: absolute; top: calc(100% + .4rem); left: 0; min-width: 13rem; border-radius: 1rem; background: rgba(14,22,17,.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .menu.open ul { display: block; }
+  .menu a { display: block; color: #fff; text-decoration: none; font-size: var(--fs-s); letter-spacing: .08em; text-transform: uppercase; padding: .65rem .9rem; border-radius: .6rem; }
+  .menu a:hover { background: rgba(255,255,255,.14); }
+  @media (min-width: 900px) {
+    .menu-btn { display: none; }
+    .menu ul, .menu.open ul { display: flex; gap: .2rem; position: static; min-width: 0; padding: .25rem; border-radius: 999px; background: rgba(14,22,17,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .menu a { padding: .3rem .75rem; border-radius: 999px; }
+  }
+
   /* Announcement: date and time are set larger, the rest stays quiet */
   .announce { padding: 4.5rem 0 0; text-align: center; text-transform: uppercase; }
   .announce span { display: block; text-wrap: balance; }
@@ -81,20 +95,120 @@
   .countdown h2 { font-weight: 400; font-size: var(--fs-m); margin: 0 0 2rem; }
   .units { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 520px; margin: 0 auto; gap: .5rem; }
   .units b { display: block; font-weight: 400; font-size: var(--fs-xl); line-height: 1; font-variant-numeric: tabular-nums; }
-  .units small { display: block; margin-top: .6rem; font-family: var(--sans); font-size: var(--fs-s); letter-spacing: .06em; color: #fff; }
+  .units small { display: block; margin-top: .6rem; text-transform: uppercase; font-family: var(--sans); font-size: var(--fs-s); letter-spacing: .06em; color: #fff; }
 
   /* Further sections: copy a <section class="block"> to add more */
   .block { padding: 3rem 0 1rem; text-align: center; }
   .block + .block { padding-top: 3rem; }
   .block h2 { font-weight: 400; text-transform: uppercase; letter-spacing: .08em; font-size: var(--fs-m); margin: 0 0 1.1rem; }
   .block p { margin: 0 auto; max-width: 30rem; color: var(--muted); font-family: var(--sans); font-size: var(--fs-s); line-height: 1.65; }
+  /* Schedule: a thin centre line, events alternate right and left */
+  .timeline { list-style: none; position: relative; margin: 0 -.9rem 1.6rem; padding: 0; }
+  @media (min-width: 560px) { .timeline { max-width: 32rem; margin: 0 auto 1.6rem; } }
+  .timeline::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--forest); }
+  .timeline li { position: relative; width: 50%; display: flex; align-items: center; gap: .6rem; padding: 1.3rem 0; }
+  .timeline li::before { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; background: var(--forest); }
+  .timeline .r { margin-left: 50%; padding-left: 1.2rem; text-align: left; }
+  .timeline .r::before { left: -3.5px; }
+  .timeline .l { justify-content: flex-end; padding-right: 1.2rem; text-align: right; }
+  .timeline .l::before { right: -3.5px; }
+  .txt b { display: block; font-weight: 400; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .txt span { display: block; font-size: clamp(.8rem, 3.5vw, 1.15rem); text-transform: uppercase; letter-spacing: .03em; margin-top: .15rem; }
+  .ico { flex: none; width: 2.2rem; height: 2.2rem; color: var(--moss); }
+  @media (min-width: 560px) { .ico { width: 2.7rem; height: 2.7rem; } }
+  /* Where: stacked places separated by thin lines */
+  .place { padding: 2.2rem 0; border-top: 1px solid var(--line); }
+  .place:first-of-type { border-top: 0; padding-top: .6rem; }
+  .place .ico { display: block; margin: 0 auto .9rem; width: 2.7rem; height: 2.7rem; }
+  .place h3 { margin: 0; font-weight: 400; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-family: var(--sans); }
+  .place .name { font-size: var(--fs-m); text-transform: uppercase; letter-spacing: .03em; color: var(--ink); font-family: var(--serif); margin: .35rem auto .5rem; }
+  .place address { font-style: normal; font-family: var(--sans); font-size: var(--fs-s); line-height: 1.65; color: var(--muted); }
+  .place p + p, .place address + p { margin-top: .9rem; }
+  #stay .place .name { font-size: 1rem; letter-spacing: .05em; margin: .3rem auto .4rem; }
+  .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.3rem; }
+  .btn { display: inline-block; padding: .6rem 1.3rem; border: 1px solid var(--forest); border-radius: 999px; color: var(--forest); text-decoration: none; font-family: var(--sans); font-size: var(--fs-s); letter-spacing: .04em; transition: background .2s, color .2s; }
+  .btn:hover, .btn:active { background: var(--forest); border-color: var(--forest); color: #fff; }
+  /* Desktop: schedule on the left, village hall on the right */
+  @media (min-width: 900px) {
+    .pair { display: grid; grid-template-columns: 1fr 1fr; margin: 0 -100px; align-items: center; }
+    .pair #where { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding-bottom: 3rem; }
+    .pair .timeline { max-width: 26rem; }
+  }
+  /* Accommodation: full-width green band, light text */
+  #stay { background: var(--forest); color: #f1efe6; margin-top: 3rem; padding: 3.5rem 0 3rem; }
+  #stay h3 { color: rgba(241,239,230,.7); }
+  #stay .name { color: #fff; }
+  #stay p, #stay address { color: rgba(241,239,230,.82); }
+  #stay .ico { color: #c9d4c2; }
+  #stay .btn { border-color: #f1efe6; color: #f1efe6; }
+  #stay .btn:hover, #stay .btn:active { background: #f1efe6; border-color: #f1efe6; color: var(--forest); }
+  #stay a:focus-visible { outline-color: #fff; }
+  /* Good to know: 6 boxes, 1 column on phones, 2 on tablets, 3 on desktop */
+  .know-grid .place:first-child { border-top: 0; padding-top: .6rem; }
+  .love p { font-family: var(--script); font-size: var(--fs-m); line-height: 1.5; color: var(--ink); }
+  @media (min-width: 700px) {
+    .know-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; row-gap: 1rem; }
+    .know-grid .place, .know-grid .place:first-child { border-top: 0; padding: 1.8rem 0; }
+  }
+  @media (min-width: 900px) {
+    .know-wrap { max-width: 920px; }   /* same 880px content width as the schedule row */
+    .know-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 700px) {
+    .place { padding: 1.6rem 0; }
+    .place .ico { width: 2.3rem; height: 2.3rem; margin-bottom: .6rem; }
+  }
+  /* Tips: green band, 4 groups */
+  #tips { background: var(--forest); color: #f1efe6; margin-top: 3rem; padding: 3.5rem 0 3.5rem; }
+  #tips .tips-key { margin: -.3rem auto 0; font-size: .85rem; color: rgba(241,239,230,.78); }
+  #tips .tips-key .star { margin: 0 .4rem 0 0; }
+  .tips-grid { display: grid; gap: 2.6rem; margin-top: 2.2rem; }
+  .tip-group h3 { margin: 0 0 .4rem; padding-bottom: .8rem; border-bottom: 1px solid rgba(241,239,230,.2); font-weight: 400; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(241,239,230,.7); font-family: var(--sans); }
+  .tips { list-style: none; margin: 0; padding: 0; }
+  .tips li { padding: 1.1rem 0 .2rem; }
+  .tips span { display: block; }
+  .tip-name { text-transform: uppercase; letter-spacing: .05em; font-size: 1rem; color: #fff; }
+  .star { display: inline-block; width: .8em; height: .8em; margin-left: .45rem; vertical-align: .02em; color: #c9d4c2; }
+  .tip-meta { font-family: var(--sans); font-size: .85rem; line-height: 1.55; color: rgba(241,239,230,.78); margin-top: .1rem; }
+  .tip-link { margin-top: .25rem; font-family: var(--sans); font-size: .85rem; }
+  .tip-link a { color: #f1efe6; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .tip-link a:hover { color: #fff; text-decoration-thickness: 2px; }
+  #tips a:focus-visible { outline-color: #fff; }
+  @media (min-width: 700px) { .tips-grid { grid-template-columns: 1fr 1fr; column-gap: 3rem; row-gap: 2.8rem; } }
+  @media (min-width: 900px) { .tips-wrap { max-width: 920px; } }
+  /* RSVP: a small invitation card with a thin double frame */
+  #rsvp { padding: 3.5rem 0 4.5rem; }
+  .rsvp-card { max-width: 26rem; margin: 0 auto; padding: 2.6rem 1.6rem 2.8rem; border: 1px solid var(--forest); outline: 1px solid var(--forest); outline-offset: -7px; }
+  .rsvp-card { position: relative; }
+  .sprig { position: absolute; width: 5rem; height: auto; color: var(--moss); pointer-events: none; }
+  .sprig .f { fill: var(--bg); }
+  .sprig.tl { top: -1.2rem; left: -1.2rem; }
+  .sprig.br { bottom: -1.2rem; right: -1.2rem; transform: rotate(180deg); }
+  @media (min-width: 560px) { .sprig { width: 5.8rem; } }
+  .rsvp-card .ico { display: block; margin: 0 auto 1rem; width: 2.7rem; height: 2.7rem; }
+  #rsvp h2 { font-size: clamp(1.2rem, 6.2vw, 2.4rem); letter-spacing: .08em; line-height: 1.1; margin: 0; overflow-wrap: anywhere; }
+  .rsvp-card .rule { display: block; width: 2.5rem; height: 1px; background: var(--moss); margin: 1.2rem auto 1.3rem; }
+  #rsvp p { max-width: 17.5rem; font-family: var(--serif); font-size: var(--fs-m); line-height: 1.5; color: var(--ink); text-wrap: balance; }
   [hidden] { display: none !important; }
-  .end { height: 4rem; }
+  .end { height: 0; }
 </style>
 </head>
 <body>
 
 <header class="hero">
+  <nav class="menu" aria-label="Menu">
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuList" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul id="menuList">
+      <li><a href="#schedule" data-i18n="mSchedule"></a></li>
+      <li><a href="#where" data-i18n="mWhere"></a></li>
+      <li><a href="#stay" data-i18n="mStay"></a></li>
+      <li><a href="#know" data-i18n="mKnow"></a></li>
+      <li><a href="#tips" data-i18n="mTips"></a></li>
+      <li><a href="#rsvp" data-i18n="mRsvp"></a></li>
+    </ul>
+  </nav>
   <div class="langs" role="group" aria-label="Language">
     <button type="button" data-lang="en">EN</button>
     <button type="button" data-lang="hu">HU</button>
@@ -128,9 +242,207 @@
   </section>
 
   <div class="wrap">
-    <section class="block" id="info">
-      <h2 data-i18n="infoTitle"></h2>
-      <p data-i18n="infoText"></p>
+    <div class="pair">
+    <section class="block" id="schedule">
+      <ol class="timeline">
+        <li class="r"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="20" r="6.5"/><circle cx="12" cy="20" r="5"/><circle cx="20" cy="20" r="6.5"/><circle cx="20" cy="20" r="5"/><path d="M17.5 10.3L19 7.8h2l1.5 2.5L20 13.5z"/><path d="M17.5 10.3h5"/><path d="M19.3 7.8l.7 2.5.7-2.5"/><path d="M20 3.8v1.6"/><path d="M15.6 5.4l1.1 1.3"/><path d="M24.4 5.4l-1.1 1.3"/></svg><div class="txt"><b data-i18n="s1t"></b><span data-i18n="s1"></span></div></li>
+        <li class="l"><div class="txt"><b data-i18n="s2t"></b><span data-i18n="s2"></span></div><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5h24V26H4z"/><path d="M10 12.5l1.5-3h6l1.5 3"/><circle cx="16" cy="19.2" r="4.6"/><circle cx="16" cy="19.2" r="2.9"/><path d="M23.5 15.5h2.5"/></svg></li>
+        <li class="r"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21a11 11 0 0 1 22 0"/><path d="M3 21h26"/><path d="M5 24h22"/><path d="M16 10V8.7"/><circle cx="16" cy="7.3" r="1.4"/><path d="M9.5 18a7 7 0 0 1 4-5"/></svg><div class="txt"><b data-i18n="s3t"></b><span data-i18n="s3"></span></div></li>
+        <li class="l"><div class="txt"><b data-i18n="s4t"></b><span data-i18n="s4"></span></div><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(11 17) rotate(14)"><path d="M-3 -11L-2.5 -1Q0 2 2.5 -1L3 -11Z"/><path d="M-2.8 -7.5h5.6"/><path d="M0 1.3V10"/><path d="M-3.5 10h7"/><circle cx="0.6" cy="-4" r=".35"/><circle cx="-0.7" cy="-2.2" r=".3"/></g><g transform="translate(21 17) rotate(-14)"><path d="M-3 -11L-2.5 -1Q0 2 2.5 -1L3 -11Z"/><path d="M-2.8 -7.5h5.6"/><path d="M0 1.3V10"/><path d="M-3.5 10h7"/><circle cx="0.6" cy="-4" r=".35"/><circle cx="-0.7" cy="-2.2" r=".3"/></g><path d="M16 2.8v2.4"/><path d="M12.6 4l1.4 1.8"/><path d="M19.4 4l-1.4 1.8"/></svg></li>
+      </ol>
+    </section>
+
+    <section class="block" id="where">
+
+      <div class="place">
+        <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29C11 22 7.5 17.5 7.5 12.5a8.5 8.5 0 0 1 17 0C24.5 17.5 21 22 16 29z"/><circle cx="16" cy="12.5" r="3.2"/></svg>
+        <h3 data-i18n="hallLabel"></h3>
+        <p class="name" data-i18n="hallName"></p>
+        <address>Dunajskostredská 153/1<br>929 01 Malé Dvorníky</address>
+        <div class="btns">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Dunajskostredsk%C3%A1+153%2F1%2C+929+01+Mal%C3%A9+Dvorn%C3%ADky" target="_blank" rel="noopener" data-i18n="mapBtn"></a>
+        </div>
+      </div>
+    </section>
+    </div>
+
+  </div>
+
+  <section class="block" id="stay">
+    <div class="wrap">
+      <div class="place">
+        <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 25V8"/><path d="M3 20h26v5"/><path d="M3 25h26"/><path d="M29 20v-3a3 3 0 0 0-3-3H14v6"/><circle cx="8.5" cy="16.5" r="2.4"/></svg>
+        <h3 data-i18n="hotelLabel"></h3>
+        <p class="name">Hotel Villa Ephelia</p>
+        <address>Malotejedská 1461/55<br>929 01 Dunajská Streda (Dunaszerdahely)</address>
+        <p data-i18n="hotelNote"></p>
+        <div class="btns">
+          <a class="btn" href="https://maps.app.goo.gl/ffeMQ1C5p7UU3K756" target="_blank" rel="noopener" data-i18n="mapBtn"></a>
+          <a class="btn" href="https://www.booking.com/hotel/sk/villa-ephelia.en-gb.html" target="_blank" rel="noopener" data-i18n="bookingBtn"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap know-wrap">
+    <section class="block" id="know">
+      <h2 data-i18n="knowTitle"></h2>
+      <div class="know-grid">
+        <div class="place">
+          <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12v-1.5a2.6 2.6 0 1 1 2.6 2.6"/><path d="M16 12L3.5 22a1.3 1.3 0 0 0 .8 2.3h23.4a1.3 1.3 0 0 0 .8-2.3z"/></svg>
+          <h3 data-i18n="dressLabel"></h3>
+          <p data-i18n="dressNote"></p>
+        </div>
+
+        <div class="place">
+          <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-5l3-6h18l3 6v5z"/><path d="M4 16h24"/><path d="M4 21v3h4v-3"/><path d="M24 21v3h4v-3"/><circle cx="9" cy="18.5" r=".6"/><circle cx="23" cy="18.5" r=".6"/><path d="M10 10l-1 6"/><path d="M22 10l1 6"/></svg>
+          <h3 data-i18n="transLabel"></h3>
+          <p data-i18n="transNote"></p>
+        </div>
+
+        <div class="place">
+          <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h20v13H6z"/><path d="M4 10h24v4H4z"/><path d="M16 10v17"/><path d="M16 10c-1.5-5-7.5-5.5-6.5-2C10.3 10 16 10 16 10z"/><path d="M16 10c1.5-5 7.5-5.5 6.5-2C21.7 10 16 10 16 10z"/></svg>
+          <h3 data-i18n="giftsTitle"></h3>
+          <p data-i18n="giftsNote"></p>
+        </div>
+
+        <div class="place">
+          <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="11.5"/><path d="M20.5 11.3a6 6 0 1 0 0 9.4"/><path d="M10.5 14.2h8"/><path d="M10.5 17.8h8"/></svg>
+          <h3 data-i18n="curLabel"></h3>
+          <p data-i18n="curNote"></p>
+        </div>
+
+        <div class="place">
+          <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h22v16H5z"/><path d="M5 8l11 9 11-9"/></svg>
+          <h3 data-i18n="formLabel"></h3>
+          <p data-i18n="formNote"></p>
+          <div class="btns">
+            <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdnzqyy8fQNjaDqV60IT0YKBbyOcMrJF3H22EmomQ4PVCG_LQ/viewform" target="_blank" rel="noopener" data-i18n="formBtn"></a>
+          </div>
+        </div>
+
+        <div class="place love">
+          <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 27C6 19 4 14 4 10.5A6 6 0 0 1 16 8a6 6 0 0 1 12 2.5C28 14 26 19 16 27z"/></svg>
+          <p data-i18n="loveNote"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="block" id="tips">
+    <div class="wrap tips-wrap">
+      <h2 data-i18n="tipsTitle"></h2>
+      <p class="tips-key"><svg class="star" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l3.6 8.2 8.9.8-6.7 5.9 2 8.7L16 23l-7.8 4.6 2-8.7-6.7-5.9 8.9-.8z"/></svg><span data-i18n="tipsKey"></span></p>
+      <div class="tips-grid">
+        <div class="tip-group">
+          <h3 data-i18n="tipFamily"></h3>
+          <ul class="tips">
+          <li>
+            <span class="tip-name">Thermal Park</span>
+            <span class="tip-meta" data-i18n="d1"></span>
+            <span class="tip-meta">Gabčíkovská cesta 237/38</span>
+            <span class="tip-link"><a href="https://www.thermalpark.sk/" target="_blank" rel="noopener" data-i18n="linkWeb"></a></span>
+          </li>
+          <li>
+            <span class="tip-name">Malkia Park</span>
+            <span class="tip-meta" data-i18n="d2"></span>
+            <span class="tip-meta">Lúky 810, 930 02 Orechová Potôň</span>
+            <span class="tip-link"><a href="http://www.malkiapark.sk/" target="_blank" rel="noopener" data-i18n="linkWeb"></a></span>
+          </li>
+          <li>
+            <span class="tip-name">VovoLand</span>
+            <span class="tip-meta" data-i18n="d3"></span>
+            <span class="tip-meta">Smetanov háj 5129, 929 01 Dunajská Streda</span>
+            <span class="tip-link"><a href="http://www.vovoland.sk/" target="_blank" rel="noopener" data-i18n="linkWeb"></a></span>
+          </li>
+          </ul>
+        </div>
+
+        <div class="tip-group">
+          <h3 data-i18n="tipRest"></h3>
+          <ul class="tips">
+          <li>
+            <span class="tip-name">New York Coffee &amp; Restaurant<svg class="star" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l3.6 8.2 8.9.8-6.7 5.9 2 8.7L16 23l-7.8 4.6 2-8.7-6.7-5.9 8.9-.8z"/></svg></span>
+            <span class="tip-meta" data-i18n="d4"></span>
+            <span class="tip-meta">Kukučínova 459/31</span>
+            <span class="tip-link"><a href="http://www.newyorkpension.sk/" target="_blank" rel="noopener" data-i18n="linkWeb"></a></span>
+          </li>
+          <li>
+            <span class="tip-name">Peter’s Bar</span>
+            <span class="tip-meta" data-i18n="d5"></span>
+            <span class="tip-meta">Malotejedská 762/37</span>
+            <span class="tip-link"><a href="http://peters-bar.eatbu.com/" target="_blank" rel="noopener" data-i18n="linkWeb"></a></span>
+          </li>
+          <li>
+            <span class="tip-name">Park Bistro</span>
+            <span class="tip-meta" data-i18n="d6"></span>
+            <span class="tip-meta">Trhovisko 5292</span>
+            <span class="tip-link"><a href="http://www.parkbistro.sk/" target="_blank" rel="noopener" data-i18n="linkWeb"></a></span>
+          </li>
+          </ul>
+        </div>
+
+        <div class="tip-group">
+          <h3 data-i18n="tipCafe"></h3>
+          <ul class="tips">
+          <li>
+            <span class="tip-name">Buena Coffee House<svg class="star" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l3.6 8.2 8.9.8-6.7 5.9 2 8.7L16 23l-7.8 4.6 2-8.7-6.7-5.9 8.9-.8z"/></svg></span>
+            <span class="tip-meta" data-i18n="d7"></span>
+            <span class="tip-meta">Korzo Bélu Bartóka 14A</span>
+            <span class="tip-link"><a href="https://www.instagram.com/buenacoffeehouse/" target="_blank" rel="noopener">Instagram</a></span>
+          </li>
+          <li>
+            <span class="tip-name">Bott Pék Bisztró</span>
+            <span class="tip-meta" data-i18n="d8"></span>
+            <span class="tip-meta">Námestie priateľstva 2166/8</span>
+            <span class="tip-link"><a href="https://www.instagram.com/bott_pekbisztrods/" target="_blank" rel="noopener">Instagram</a></span>
+          </li>
+          <li>
+            <span class="tip-name">Kotyogó CoffeeBar</span>
+            <span class="tip-meta" data-i18n="d9"></span>
+            <span class="tip-meta">Hlavná 28/7</span>
+            <span class="tip-link"><a href="https://www.facebook.com/p/Kotyog%C3%B3-CoffeeBar-100094498544343/" target="_blank" rel="noopener">Facebook</a></span>
+          </li>
+          </ul>
+        </div>
+
+        <div class="tip-group">
+          <h3 data-i18n="tipPub"></h3>
+          <ul class="tips">
+          <li>
+            <span class="tip-name">Nosztalgia sörröző<svg class="star" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l3.6 8.2 8.9.8-6.7 5.9 2 8.7L16 23l-7.8 4.6 2-8.7-6.7-5.9 8.9-.8z"/></svg></span>
+            <span class="tip-meta" data-i18n="d10"></span>
+            <span class="tip-meta">Ružová 261</span>
+            <span class="tip-link"><a href="https://www.facebook.com/p/Nosztalgia-s%C3%B6r%C3%B6z%C5%91-pub-100063580542917/" target="_blank" rel="noopener">Facebook</a></span>
+          </li>
+          <li>
+            <span class="tip-name">Tilos Sörbár</span>
+            <span class="tip-meta" data-i18n="d11"></span>
+            <span class="tip-meta">Hlavná 26</span>
+            <span class="tip-link"><a href="https://www.facebook.com/TILOSsorbar/" target="_blank" rel="noopener">Facebook</a></span>
+          </li>
+          <li>
+            <span class="tip-name">St. Patrick’s Pub</span>
+            <span class="tip-meta" data-i18n="d12"></span>
+            <span class="tip-meta">Korzo Bélu Bartóka 1204/2</span>
+            <span class="tip-link"><a href="https://www.instagram.com/st_patricks_pub_/" target="_blank" rel="noopener">Instagram</a></span>
+          </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="block" id="rsvp">
+      <div class="rsvp-card">
+        <svg class="sprig tl" viewBox="0 0 84 70" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6C30 12 52 28 70 56"/><g transform="translate(23.6 12.4) rotate(-29)"><path class="f" d="M0 0C4-6 10-6 14 0 10 6 4 6 0 0z"/><path d="M0 0H12"/></g><g transform="translate(23.6 12.4) rotate(81)"><path class="f" d="M0 0C4-6 10-6 14 0 10 6 4 6 0 0z"/><path d="M0 0H12"/></g><g transform="translate(40.3 22.8) rotate(-17)"><path class="f" d="M0 0C4-6 10-6 14 0 10 6 4 6 0 0z"/><path d="M0 0H12"/></g><g transform="translate(40.3 22.8) rotate(92)"><path class="f" d="M0 0C4-6 10-6 14 0 10 6 4 6 0 0z"/><path d="M0 0H12"/></g><g transform="translate(55.7 37.2) rotate(-7)"><path class="f" d="M0 0C4-6 10-6 14 0 10 6 4 6 0 0z"/><path d="M0 0H12"/></g><g transform="translate(55.7 37.2) rotate(103)"><path class="f" d="M0 0C4-6 10-6 14 0 10 6 4 6 0 0z"/><path d="M0 0H12"/></g><g transform="translate(73 59)"><circle class="f" cx="0.0" cy="-4.6" r="3"/><circle class="f" cx="4.4" cy="-1.4" r="3"/><circle class="f" cx="2.7" cy="3.7" r="3"/><circle class="f" cx="-2.7" cy="3.7" r="3"/><circle class="f" cx="-4.4" cy="-1.4" r="3"/><circle class="f" r="1.6"/></g></svg>
+        <svg class="sprig br" viewBox="0 0 84 70" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6C30 12 52 28 70 56"/><g transform="translate(23.6 12.4) rotate(-29)"><path class="f" d="M0 0C4-6 10-6 14 0 10 6 4 6 0 0z"/><path d="M0 0H12"/></g><g transform="translate(23.6 12.4) rotate(81)"><path class="f" d="M0 0C4-6 10-6 14 0 10 6 4 6 0 0z"/><path d="M0 0H12"/></g><g transform="translate(40.3 22.8) rotate(-17)"><path class="f" d="M0 0C4-6 10-6 14 0 10 6 4 6 0 0z"/><path d="M0 0H12"/></g><g transform="translate(40.3 22.8) rotate(92)"><path class="f" d="M0 0C4-6 10-6 14 0 10 6 4 6 0 0z"/><path d="M0 0H12"/></g><g transform="translate(55.7 37.2) rotate(-7)"><path class="f" d="M0 0C4-6 10-6 14 0 10 6 4 6 0 0z"/><path d="M0 0H12"/></g><g transform="translate(55.7 37.2) rotate(103)"><path class="f" d="M0 0C4-6 10-6 14 0 10 6 4 6 0 0z"/><path d="M0 0H12"/></g><g transform="translate(73 59)"><circle class="f" cx="0.0" cy="-4.6" r="3"/><circle class="f" cx="4.4" cy="-1.4" r="3"/><circle class="f" cx="2.7" cy="3.7" r="3"/><circle class="f" cx="-2.7" cy="3.7" r="3"/><circle class="f" cx="-4.4" cy="-1.4" r="3"/><circle class="f" r="1.6"/></g></svg>
+        <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h22v16H5z"/><path d="M5 8l11 9 11-9"/></svg>
+        <h2 data-i18n="rsvpTitle"></h2>
+        <span class="rule" aria-hidden="true"></span>
+        <p data-i18n="rsvpNote"></p>
+      </div>
     </section>
 
     <!--
@@ -153,22 +465,70 @@
       l1: "Örömmel értesítjük, hogy", l2: "2027. május 8-án", l3: "örök hűséget fogadunk egymásnak",
       l4: "a Kisudvarnoki faluházán,", l5: "délután 5 órakor.",
       t1: "Egymásra találtunk", t2: "és most együtt folytatjuk.",
-      cdTitle: "Ennyi van hátra az esküvőig", days: "nap", hours: "óra", mins: "perc",
-      infoTitle: "További információk", infoText: "A program, az útvonal és a szállás részletei hamarosan itt lesznek."
+      cdTitle: "Ennyi idő múlva kimondjuk, hogy „Igen”", days: "nap", hours: "óra", mins: "perc",
+      s1t: "17:00", s1: "Szertartás", s2t: "kb. 18:00", s2: "Fotózás", s3t: "kb. 19:00", s3: "Vacsora", s4t: "20:00-tól", s4: "Buli",
+      knowTitle: "Jó tudni", dressLabel: "Öltözet", curLabel: "Pénznem",
+      dressNote: "Az öltözet ünnepi. Színkötöttség nincs, de kérjük, kerüljétek a fehéret (a menyasszony színe), a pirosat (az is a menyasszony színe, később az este folyamán) és a feketét (gyász), főként a hölgyek. Ezek magyar hagyományok.",
+      curNote: "Szlovákiában euróval fizetnek. A nagy napon nem lesz szükségetek készpénzre, de ha elmentek valahová, jó ötlet egy kis készpénzt vinni magatokkal.",
+      giftsTitle: "Ajándék",
+      giftsNote: "Az ajándékunk a jelenlétetek, nincs szükségünk semmire. Ha mégis szeretnétek hozzájárulni a közös jövőnkhöz, szívesen fogadunk pénzt vagy bármit, ami eszetekbe jut.",
+      formLabel: "Vendégűrlap", formNote: "Írjátok meg az ételallergiátokat és a dalkívánságaitokat.", formBtn: "Űrlap megnyitása",
+      mSchedule: "Program", mWhere: "Helyszín", mStay: "Szállás", mKnow: "Jó tudni", mTips: "Tippek", mRsvp: "Visszajelzés",
+      rsvpTitle: "Visszajelzés", rsvpNote: "Kérjük, jelezzetek vissza minél hamarabb, közvetlenül nekünk.",
+      tipsTitle: "Tippek Dunaszerdahelyen", tipsKey: "a kedvenceink", tipFamily: "Családdal", tipRest: "Éttermek", tipCafe: "Kávézók és reggeli", tipPub: "Kocsmák és bárok",
+      linkWeb: "Weboldal",
+      d1: "Termálmedencék.", d2: "Kis helyi állatkert, állatmentéssel és természetvédelemmel.", d3: "Játszóház gyerekeknek, finom kávét is kínálnak.", d4: "Nagyon jó pizza.", d5: "Nagyon jó burgerező.", d6: "Remek étterem.", d7: "A legjobb kávézó.", d8: "Jó kávé és péksütemények.", d9: "Kedves kávézó.", d10: "Sörökre specializálódott kocsma. (Érdekesség: Anna első munkahelye :))", d11: "Sörkülönlegességek és koktélok is vannak.", d12: "Sportbár hangulat sörökkel és street fooddal.",
+      loveNote: "Alig várjuk, hogy találkozzunk!",
+      hallLabel: "Szertartás és buli", hallName: "Kisudvarnoki faluház",
+      hotelLabel: "Szállás", hotelNote: "A szállást május 7-re és 8-ra mi foglaltuk le és fizettük ki. A szobák részleteit személyesen küldjük el.",
+      transLabel: "Szállítás", transNote: "A szálloda és a faluház közötti szállításról később írunk.",
+      mapBtn: "Megnyitás a térképen", bookingBtn: "Megtekintés a Bookingon"
     },
     en: {
       l1: "We are delighted to announce that", l2: "on May 8, 2027,", l3: "we will say “I do”",
       l4: "at the village hall in Kisudvarnok", l5: "at 5:00 PM.",
       t1: "We found each other,", t2: "and now we continue our journey together.",
       cdTitle: "Time until we say “I do”", days: "days", hours: "hours", mins: "minutes",
-      infoTitle: "More information", infoText: "The schedule, directions and accommodation details will appear here soon."
+      s1t: "17:00", s1: "Ceremony", s2t: "around 18:00", s2: "Photos", s3t: "around 19:00", s3: "Dinner", s4t: "from 20:00", s4: "Party",
+      knowTitle: "Good to know", dressLabel: "Dress code", curLabel: "Currency",
+      dressNote: "The dress code is formal. There is no colour requirement, but please avoid white (the bride’s colour), red (also the bride’s colour, later in the evening) and black (worn at funerals), mainly for women. These are Hungarian traditions.",
+      curNote: "Slovakia uses the euro. You won’t need any cash on the day, but it’s a good idea to have some on you if you go out.",
+      giftsTitle: "Gifts",
+      giftsNote: "Your presence is our gift, and we need nothing. If you still wish to contribute to our future, money or anything you think of is welcome.",
+      formLabel: "Guest form", formNote: "Tell us about food allergies and send us your song requests.", formBtn: "Open the form",
+      mSchedule: "Schedule", mWhere: "Where", mStay: "Accommodation", mKnow: "Good to know", mTips: "Tips", mRsvp: "RSVP",
+      rsvpTitle: "RSVP", rsvpNote: "Please contact us directly as soon as possible.",
+      tipsTitle: "Tips for Dunajská Streda", tipsKey: "our favourites", tipFamily: "With family", tipRest: "Restaurants", tipCafe: "Cafés and breakfast", tipPub: "Pubs and bars",
+      linkWeb: "Website",
+      d1: "Thermal pools.", d2: "A small local zoo with animal rescue and conservation.", d3: "Playhouse for kids, they also offer nice coffees.", d4: "Very good pizza.", d5: "A very good burger place.", d6: "A great restaurant.", d7: "The best café.", d8: "Good coffee and bakery products.", d9: "A nice café.", d10: "A pub specialised in beers. (Fun fact: Anna’s first job :))", d11: "They also have beer specialties and cocktails.", d12: "Sports bar atmosphere with beers and street food.",
+      loveNote: "We can’t wait to see you!",
+      hallLabel: "Ceremony & party", hallName: "Village hall, Kisudvarnok",
+      hotelLabel: "Accommodation", hotelNote: "We have booked and paid for the hotel for 7 and 8 May. We will send your room details personally.",
+      transLabel: "Getting around", transNote: "Transport between the hotel and the hall: details will follow.",
+      mapBtn: "Open in Maps", bookingBtn: "View on Booking"
     },
     da: {
       l1: "Det glæder os at kunne fortælle, at", l2: "den 8. maj 2027", l3: "siger vi ja til hinanden",
       l4: "i forsamlingshuset i Kisudvarnok", l5: "kl. 17.00.",
       t1: "Vi har fundet hinanden,", t2: "og nu fortsætter vi rejsen sammen.",
-      cdTitle: "Tid til vi siger ja", days: "dage", hours: "timer", mins: "minutter",
-      infoTitle: "Mere information", infoText: "Program, vejvisning og overnatning bliver tilføjet her snart."
+      cdTitle: "Tid til vi siger “Ja”", days: "dage", hours: "timer", mins: "minutter",
+      s1t: "17.00", s1: "Vielse", s2t: "ca. 18.00", s2: "Fotos", s3t: "ca. 19.00", s3: "Middag", s4t: "fra 20.00", s4: "Fest",
+      knowTitle: "Godt at vide", dressLabel: "Dresscode", curLabel: "Valuta",
+      dressNote: "Dresscoden er formel. Der er ingen farvekrav, men undgå gerne hvid (brudens farve), rød (også brudens farve, senere på aftenen) og sort (farven til begravelser), især for kvinder. Det er ungarske traditioner.",
+      curNote: "Slovakiet bruger euro. I får ikke brug for kontanter på dagen, men det er en god idé at have lidt kontanter på sig, hvis I tager ud.",
+      giftsTitle: "Gaver",
+      giftsNote: "Jeres tilstedeværelse er vores gave, og vi har brug for ingenting. Ønsker I alligevel at bidrage til vores fremtid, er penge eller alt, hvad I kan komme på, velkomment.",
+      formLabel: "Gæsteformular", formNote: "Fortæl os om fødevareallergier, og send os jeres ønskesange.", formBtn: "Åbn formularen",
+      mSchedule: "Program", mWhere: "Sted", mStay: "Overnatning", mKnow: "Godt at vide", mTips: "Tips", mRsvp: "Svar",
+      rsvpTitle: "Svar udbedes", rsvpNote: "Kontakt os venligst direkte så hurtigt som muligt.",
+      tipsTitle: "Tips til Dunajská Streda", tipsKey: "vores favoritter", tipFamily: "Med familien", tipRest: "Restauranter", tipCafe: "Caféer og morgenmad", tipPub: "Pubber og barer",
+      linkWeb: "Hjemmeside",
+      d1: "Termiske bassiner.", d2: "En lille lokal zoo med dyrereddning og naturbevarelse.", d3: "Legehus for børn, de har også god kaffe.", d4: "Rigtig god pizza.", d5: "Et rigtig godt burgersted.", d6: "En fantastisk restaurant.", d7: "Den bedste café.", d8: "God kaffe og bagværk.", d9: "En hyggelig café.", d10: "En pub specialiseret i øl. (Sjovt faktum: Annas første job :))", d11: "De har også ølspecialiteter og cocktails.", d12: "Sportsbar-stemning med øl og street food.",
+      loveNote: "Vi glæder os helt vildt til at se jer!",
+      hallLabel: "Vielse og fest", hallName: "Forsamlingshuset i Kisudvarnok",
+      hotelLabel: "Overnatning", hotelNote: "Vi har booket og betalt hotellet til den 7. og 8. maj. Vi sender jeres værelsesinfo personligt.",
+      transLabel: "Transport", transNote: "Transport mellem hotellet og forsamlingshuset: detaljer følger.",
+      mapBtn: "Åbn i Maps", bookingBtn: "Se på Booking"
     }
   };
 
@@ -205,6 +565,13 @@
   document.querySelectorAll(".langs button").forEach(function (b) {
     b.addEventListener("click", function () { setLang(b.dataset.lang); });
   });
+  var menu = document.querySelector(".menu"), menuBtn = document.getElementById("menuBtn");
+  function setMenu(open) { menu.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); }
+  menuBtn.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+  menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("click", function (e) { if (!menu.contains(e.target)) setMenu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setMenu(false); menuBtn.focus(); } });
+
   setLang(pickLang());
   tick();
   setInterval(tick, 30000);
